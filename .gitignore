@@ -1,0 +1,22 @@
+# colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Çıktılar
+metrics/*.csv
+*.bag
+rosbag2_*/
+
+# Editör / OS
+.vscode/
+.idea/
+.DS_Store
