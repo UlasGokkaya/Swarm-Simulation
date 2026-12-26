@@ -1,0 +1,7 @@
+string formation_type
+float64 spacing
+---
+bool success
+string message
+uint32 epoch
+float64 transition_duration

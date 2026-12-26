@@ -1,0 +1,15 @@
+std_msgs/Header header
+string formation_type
+uint8 leader_id
+uint32 term
+bool in_transition
+bool converged
+uint8[] uav_ids
+float64[] slot_errors
+float64[] latency_ms
+float64 formation_error_rms
+float64 formation_error_max
+float64 min_uav_uav_distance
+float64 min_uav_obstacle_clearance
+float64 latency_mean_ms
+float64 latency_p99_ms

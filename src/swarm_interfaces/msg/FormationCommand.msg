@@ -1,0 +1,11 @@
+std_msgs/Header header
+uint32 epoch
+uint32 term
+uint8 leader_id
+string formation_type
+float64 spacing
+builtin_interfaces/Time start_time
+float64 duration
+uint8[] uav_ids
+geometry_msgs/Point[] start_offsets
+geometry_msgs/Point[] goal_offsets
