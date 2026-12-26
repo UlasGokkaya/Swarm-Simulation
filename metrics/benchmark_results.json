@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-26T14:36:02+0000",
+  "duration_s": 25.0,
+  "num_followers": 4,
+  "python": {
+    "latency": {
+      "count": 5000,
+      "mean_ms": 4.704442429399999,
+      "median_ms": 4.5348615,
+      "p95_ms": 7.1946891,
+      "p99_ms": 8.746251130000001,
+      "max_ms": 14.047429
+    },
+    "cpu": {
+      "num_pids": 4,
+      "total_cpu_pct": 171.39946301918945,
+      "per_follower_cpu_pct": 42.849865754797364
+    }
+  },
+  "cpp": {
+    "latency": {
+      "count": 5000,
+      "mean_ms": 1.4380020388,
+      "median_ms": 1.3330435,
+      "p95_ms": 2.524276300000001,
+      "p99_ms": 3.346310340000001,
+      "max_ms": 5.610533
+    },
+    "cpu": {
+      "num_pids": 4,
+      "total_cpu_pct": 26.519914992003496,
+      "per_follower_cpu_pct": 6.629978748000874
+    }
+  }
+}
