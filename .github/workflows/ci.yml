@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: osrf/ros:jazzy-desktop
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3-pytest-cov \
+            python3-pil \
+            ros-jazzy-domain-coordinator
+
+      - name: Build workspace (Release)
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+      - name: Unit tests and coverage
+        run: |
+          PYTHONPATH=$PWD/src/swarm_formation python3 -m pytest \
+            --cov=swarm_formation.core \
+            --cov-fail-under=90 \
+            --cov-report=xml:coverage.xml \
+            --cov-report=term-missing \
+            src/swarm_formation/test/test_formation.py \
+            src/swarm_formation/test/test_apf.py \
+            src/swarm_formation/test/test_kinematics.py \
+            src/swarm_formation/test/test_metrics.py
+
+      - name: Upload coverage XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+
+      - name: colcon test (Python and C++ unit tests)
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          colcon test --executor sequential --return-code-on-test-failure
+          colcon test-result --verbose
+
+      - name: launch_testing suite (Python followers)
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          for t in test_latency.launch.py test_formation_error.launch.py test_collision_free.launch.py test_formation_switch_failover.launch.py; do
+            FOLLOWER_IMPL=python launch_test src/swarm_formation/test/$t || exit 1
+          done
+
+      - name: launch_testing suite (C++ followers)
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          for t in test_latency.launch.py test_formation_error.launch.py test_collision_free.launch.py test_formation_switch_failover.launch.py; do
+            FOLLOWER_IMPL=cpp launch_test src/swarm_formation/test/$t || exit 1
+          done
