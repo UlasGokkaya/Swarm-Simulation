@@ -59,7 +59,7 @@ jobs:
         run: |
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
-          colcon test --executor sequential --return-code-on-test-failure
+          colcon test --executor sequential --return-code-on-test-failure --event-handlers console_cohesion+
           colcon test-result --verbose
 
       - name: launch_testing suite (Python followers)

@@ -155,8 +155,8 @@ def main(args=None) -> None:
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
-    except RuntimeError:
-        if rclpy.ok():
+    except RuntimeError as exc:
+        if rclpy.ok() and "Unable to convert call argument" not in str(exc):
             raise
     finally:
         node.destroy_node()
