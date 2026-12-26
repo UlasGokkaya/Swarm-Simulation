@@ -838,6 +838,9 @@ class FollowerNode(Node):
     def _watchdog_cb(self) -> None:
         now_mono = time.monotonic()
         if self.state == "TRACKING":
+            if self.active_leader_id not in self.odoms:
+                # Wait for first leader odom during startup before arming failover.
+                return
             if (now_mono - self.last_leader_odom_mono) >= self.leader_timeout_s:
                 self._enter_lost(now_mono)
 

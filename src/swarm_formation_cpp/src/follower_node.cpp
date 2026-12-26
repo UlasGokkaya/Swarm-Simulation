@@ -368,8 +368,8 @@ class FollowerNode : public rclcpp::Node {
     const Vec2 slot_accel = slot_accels[static_cast<std::size_t>(idx)];
 
     const auto it_self = odom_records_.find(uav_id_);
-    Vec2 self_pos{0.0, 0.0};
-    double self_yaw = 0.0;
+    Vec2 self_pos = slot_pos;
+    double self_yaw = leader_odom_.yaw;
     if (it_self != odom_records_.end()) {
       self_pos = it_self->second.pos;
       self_yaw = it_self->second.yaw;
@@ -449,7 +449,7 @@ class FollowerNode : public rclcpp::Node {
       const SteadyClock::time_point& now) {
     const auto it_self = odom_records_.find(uav_id_);
     Vec2 self_pos{0.0, 0.0};
-    double self_yaw = 0.0;
+    double self_yaw = leader_odom_.yaw;
     if (it_self != odom_records_.end()) {
       self_pos = it_self->second.pos;
       self_yaw = it_self->second.yaw;
@@ -569,6 +569,10 @@ class FollowerNode : public rclcpp::Node {
     const auto now = SteadyClock::now();
 
     if (state_ == State::TRACKING) {
+      if (!have_leader_odom_) {
+        // Wait for the first leader odometry during startup before arming failover.
+        return;
+      }
       if (steady_age_s(last_leader_odom_, now) >= leader_timeout_s_) {
         state_ = State::LOST;
         lost_since_ = now;
