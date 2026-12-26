@@ -59,7 +59,7 @@ jobs:
         run: |
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
-          colcon test --executor sequential --return-code-on-test-failure --event-handlers console_cohesion+
+          colcon test --executor sequential --return-code-on-test-failure --event-handlers console_cohesion+ --pytest-args -p no:launch_testing -p no:launch_ros --ignore-glob=*.launch.py --ignore-glob=*/*.launch.py
           colcon test-result --verbose
 
       - name: launch_testing suite (Python followers)
