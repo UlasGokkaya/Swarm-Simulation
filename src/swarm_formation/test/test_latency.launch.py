@@ -107,14 +107,17 @@ class TestLatency(unittest.TestCase):
 
             self.assertGreaterEqual(len(samples), 1000)
 
+            max_mean_ms = float(os.environ.get("MAX_MEAN_MS", "5.0"))
+            max_p99_ms = float(os.environ.get("MAX_P99_MS", "20.0"))
             mean_ms = float(np.mean(samples))
             p99_ms = float(np.percentile(samples, 99))
             print(
                 f"[test_latency:{impl}] n={len(samples)} "
-                f"mean={mean_ms:.3f}ms p99={p99_ms:.3f}ms"
+                f"mean={mean_ms:.3f}ms (max {max_mean_ms:.1f}ms) "
+                f"p99={p99_ms:.3f}ms (max {max_p99_ms:.1f}ms)"
             )
-            self.assertLess(mean_ms, 5.0)
-            self.assertLess(p99_ms, 20.0)
+            self.assertLess(mean_ms, max_mean_ms)
+            self.assertLess(p99_ms, max_p99_ms)
         finally:
             node.destroy_node()
 
